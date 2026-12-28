@@ -1,4 +1,4 @@
 confidence_range,sample_count,average_confidence,accuracy,percentage,decision_rule
-< 0.60,14,50.61,85.71,5.19,HUMAN REVIEW
-0.60-0.89,223,79.92,100.0,82.59,HUMAN REVIEW
->= 0.90,33,93.1,100.0,12.22,Subject to Top-2 margin check; otherwise severity-based
+< 0.60,26,48.64,92.31,9.63,HUMAN REVIEW
+0.60-0.89,208,78.71,100.0,77.04,HUMAN REVIEW
+>= 0.90,36,93.04,100.0,13.33,Subject to Top-2 margin check; otherwise severity-based

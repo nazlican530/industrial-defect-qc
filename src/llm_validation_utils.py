@@ -1,3 +1,4 @@
+from typing import Optional
 import re
 from typing import Any
 
@@ -30,7 +31,7 @@ def expected_confidence_category(confidence: float) -> str:
     return "very_low"
 
 
-def detect_confidence_category(text: str) -> str | None:
+def detect_confidence_category(text: str) -> Optional[str]:
     normalized = normalize_text(text)
 
     very_high_phrases = (
@@ -106,7 +107,7 @@ def detect_confidence_category(text: str) -> str | None:
     return None
 
 
-def extract_numeric_confidence(text: str) -> float | None:
+def extract_numeric_confidence(text: str) -> Optional[float]:
     normalized = normalize_text(text)
 
     percentage_matches = re.findall(

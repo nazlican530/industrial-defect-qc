@@ -17,5 +17,5 @@ db = client["industrial_defect_db"]
 
 #  COLLECTIONS
 
-predictions_collection = db["predictions"]
+predictions_collection = db["predictions_neu_det"]
 users_collection = db["users"]

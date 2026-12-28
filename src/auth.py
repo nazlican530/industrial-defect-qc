@@ -1,3 +1,5 @@
+from __future__ import annotations
+from typing import Optional
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import uuid
@@ -60,7 +62,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(plain_password, hashed_password)
 
  # JWT token oluşturmak için kullanılır
-def create_access_token(data: dict, expires_delta: timedelta | None = None) -> str:
+def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
     to_encode = data.copy()
     expire = datetime.now(timezone.utc) + (
         expires_delta or timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
@@ -108,7 +110,7 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
 
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        email: str | None = payload.get("sub")
+        email: Optional[str] = payload.get("sub")
         if email is None:
             raise credentials_exception
     except JWTError:
@@ -165,7 +167,7 @@ def me(current_user: dict = Depends(get_current_user)):
 @router.put("/me")
 async def update_me(
     name: str = Form(...),
-    profile_image: UploadFile | None = File(None),
+    profile_image: Optional[UploadFile] = File(None),
     current_user: dict = Depends(get_current_user),
 ):
     clean_name = name.strip()

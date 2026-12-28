@@ -657,8 +657,7 @@ def build_fallback_report(
     decision: str,
     top2_margin: float,
     top_predictions:
-        list[dict[str, Any]]
-        | None = None,
+        Optional[list[dict[str, Any]]] = None,
 ) -> dict[str, str]:
 
     pretty_name = (
@@ -1102,7 +1101,7 @@ def format_prediction(
 
         "timestamp":
             (
-                timestamp.isoformat()
+                (timestamp.isoformat() if hasattr(timestamp, 'isoformat') else timestamp)
                 if timestamp
                 else None
             ),
