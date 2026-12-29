@@ -1,0 +1,13 @@
+metric,value
+Total test samples,270.0
+Confidence < 0.90,234.0
+Top-2 margin < 0.10,6.0
+Both low confidence and low margin,6.0
+Confidence-only review,228.0
+Margin-only review,0.0
+Combined HUMAN REVIEW,234.0
+Automatic severity-based decision,36.0
+Review coverage (%),86.67
+Automatic coverage (%),13.33
+Accuracy among reviewed samples (%),99.15
+Accuracy among automatic samples (%),100.0
