@@ -2615,27 +2615,9 @@ def delete_user(
 # ============================================================
 
 @app.get("/history/public")
-def public_history() -> list[
-    dict[str, Any]
-]:
-
-    data = list(
-        predictions_collection
-        .find()
-        .sort(
-            "timestamp",
-            -1,
-        )
-        .limit(100)
-    )
-
-    return [
-        format_prediction(
-            document
-        )
-        for document
-        in data
-    ]
+def public_history() -> list[dict[str, Any]]:
+    # Private inspection records must never be exposed publicly.
+    return []
 
 
 # ============================================================
